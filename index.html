@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fehe Beauty</title>
+<meta name="claude:search" content="One-page website for Fehe Beauty, a makeup brand. Shows lip cream, liquid blush, brow gel and liquid bronzer with photos and shades, a lip-and-blush pairing picker, and pop-up and class events. In blush pink, burgundy and cream.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,800;1,500;1,600&family=Newsreader:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6F1EA;--ink:#3A0C16;--wine:#5A1020;--berry:#7B1B30;--blush:#F4CDD6;--muted:#6E3B46;--body:#4D2430;--line:#E6DDD2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Montserrat',system-ui,sans-serif;font-size:16px;line-height:1.55}
+a{color:inherit;text-decoration:none}a:hover{opacity:.75}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;background:var(--berry);color:var(--cream);border:0;border-radius:999px;padding:15px 32px;font-weight:600;font-size:15px}
+.btn.line{background:none;border:2px solid var(--berry);color:var(--berry);padding:13px 30px}
+.stripes{height:16px;background:repeating-linear-gradient(90deg,#E9A4B6 0 28px,#2E1212 28px 56px)}
+.stripes.thick{height:28px}
+h1,h2{margin:0;color:var(--wine);letter-spacing:-.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="stripes" id="topbar" aria-hidden="true" hidden></div>
+<main id="landing">
+<style>
+#landing[hidden]{display:none}
+#landing{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px;background:#F8EFE3 url(img/stripes.svg) center/cover no-repeat}
+.welcome{background:none;padding:0;text-align:center;max-width:440px;width:100%;display:flex;flex-direction:column;align-items:center;gap:22px}
+.welcome{position:relative;isolation:isolate}
+.welcome .logo{font-family:'Montserrat',sans-serif;font-weight:600;font-style:italic;font-size:64px;letter-spacing:-.03em;color:#7B1B30;line-height:1}
+.welcome p{margin:0;font-size:16px;color:#5A1020}
+.welcome .btn{background:#7B1B30;color:#F6F1EA;border:0;border-radius:999px;padding:16px 40px;font-weight:600;font-size:16px;cursor:pointer;font-family:inherit}
+.welcome .btn:hover{background:#5A1020}
+</style>
+<div class="welcome">
+  <div class="logo">/fehe/</div>
+  <p>Makeup, made to feel good</p>
+  <button class="btn" id="enter" type="button">Enter the site</button>
+</div>
+</main>
+
+<header class="wrap" id="top" hidden>
+<style>
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;min-height:88px}
+.logo{font-size:34px;font-weight:600;font-style:italic;letter-spacing:-.03em;color:var(--berry)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:14px;font-weight:600}
+.gate{background:none;border:2px solid var(--berry);color:var(--berry);border-radius:999px;padding:9px 20px;font-size:14px;font-weight:600;min-height:44px}
+.gate.on{background:var(--berry);color:var(--cream)}
+.follow{background:var(--berry);color:var(--cream);border-radius:999px;padding:12px 24px}
+</style>
+<div class="nav">
+  <a class="logo" href="#top" aria-label="Fehe Beauty">/fehe/</a>
+  <nav class="links" aria-label="Main">
+    <a href="#products">Products</a>
+    <a href="#match">Match your shade</a>
+    <a href="#moments">Pop-ups and classes</a>
+    <a href="#about">About</a>
+    <button class="gate" id="tab-edit" hidden>Edit site</button>
+    <button class="tab on" id="tab-site" hidden>View site</button>
+    <a class="follow" href="https://www.instagram.com/fehebeauty">Follow @fehebeauty</a>
+  </nav>
+</div>
+</header>
+
+<main id="site" hidden>
+
+<section class="wrap">
+<style>
+.hero{display:flex;flex-wrap:wrap;align-items:stretch;gap:40px;padding:24px 0 72px}
+.hero-copy{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.hero h1{font-size:clamp(44px,6.4vw,88px);line-height:1;font-weight:800;letter-spacing:-.03em}
+.hero p{margin:0;font-size:18px;max-width:480px;color:var(--body)}
+.hero-img{flex:1 1 420px;min-width:0;min-height:560px;position:relative;overflow:hidden;border-radius:36px;background:#F0EEEA}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+</style>
+<div class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">Makeup, made to feel good</div>
+    <h1 id="hero-h1"></h1>
+    <p id="hero-sub"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:14px"><a class="btn" href="#products">Meet the products</a><a class="btn line" href="#match">Find your pair</a></div>
+  </div>
+  <div class="hero-img"><img src="img/lip.jpg" alt="Fehe lip creams in Barely There, Baby, Sun Down, That's Her and Bean"></div>
+</div>
+</section>
+
+<div class="stripes thick" aria-hidden="true"></div>
+<div id="band" style="background:var(--wine);color:var(--cream);padding:18px 32px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.2em;text-transform:uppercase"></div>
+<div class="stripes thick" aria-hidden="true"></div>
+
+<section class="wrap" id="products">
+<style>
+#products{padding-top:96px;padding-bottom:24px}
+.grid{display:flex;flex-wrap:wrap;gap:24px}
+.pcard{flex:1 1 480px;min-width:0;border-radius:28px;overflow:hidden;background:#FBF8F3;border:1px solid var(--line);display:flex;flex-direction:column}
+.media{height:460px;position:relative}
+.media>img{position:absolute;inset:0;width:100%;height:100%}
+.media.multi{padding:24px;display:flex;gap:8px;align-items:center}
+.media.multi figure{margin:0;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.media.multi img{width:100%;height:340px;object-fit:contain}
+.media.multi figcaption{font-size:13px;font-weight:600;color:var(--wine);text-align:center}
+.pbody{padding:28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pname{font-size:24px;font-weight:800;color:var(--wine)}
+.pdesc{color:var(--body)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #D9CFC4;border-radius:999px;padding:6px 14px 6px 8px;font-size:13px;font-weight:600}
+.chip i{width:16px;height:16px;border-radius:50%;display:block}
+.plink{align-self:flex-start;font-weight:600;color:var(--berry);border-bottom:2px solid var(--berry)}
+</style>
+<div class="eyebrow">The collection</div>
+<h2 style="margin:8px 0 48px;font-size:clamp(34px,4.4vw,56px);line-height:1.05;font-weight:800">Your everyday four.</h2>
+<div class="grid" id="product-grid"></div>
+</section>
+
+<section class="wrap" style="padding-top:48px;padding-bottom:96px">
+<style>
+.swatch{border-radius:36px;overflow:hidden;background:#E6E6E6;display:flex;flex-wrap:wrap;align-items:stretch}
+.swatch-img{flex:1 1 520px;min-width:0;min-height:440px;position:relative}
+.swatch-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.swatch-txt{flex:1 1 360px;min-width:0;background:var(--wine);color:var(--cream);padding:56px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.swatch-txt h2{color:var(--cream);font-size:clamp(30px,3.6vw,46px);line-height:1.08;font-weight:800}
+</style>
+<div class="swatch">
+  <div class="swatch-img"><img src="img/swatch.jpg" alt="Liquid Bronzer swatches in Biscuit, Spiced and Toasted"></div>
+  <div class="swatch-txt">
+    <div class="eyebrow" style="color:var(--blush)">Liquid Bronzer</div>
+    <h2>Biscuit. Spiced. Toasted.</h2>
+    <p style="margin:0;color:#F4E6E6">Three warm shades to choose from.</p>
+  </div>
+</div>
+</section>
+
+<section class="wrap" id="match" style="padding-bottom:96px">
+<style>
+.match{border-radius:36px;background:var(--wine);color:var(--cream);padding:56px;display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+.match-l{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.match h2{color:var(--cream);font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:800}
+.pairline{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:32px;line-height:1.2;color:var(--blush)}
+.pairs{display:flex;flex-wrap:wrap;gap:10px}
+.pair{border:2px solid var(--blush);border-radius:999px;padding:10px 20px;min-height:44px;font-size:14px;font-weight:600;background:none;color:var(--cream)}
+.pair[aria-pressed="true"]{background:var(--cream);color:var(--wine)}
+.match-r{flex:1 1 300px;min-width:0;height:560px;border-radius:28px;background:#F0EEEA;position:relative;overflow:hidden}
+.match-r img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+</style>
+<div class="match">
+  <div class="match-l">
+    <div class="eyebrow" style="color:var(--blush)">Lip cream and liquid blush</div>
+    <h2>Find your pair.</h2>
+    <p style="margin:0;color:#F4E6E6;max-width:460px">Every lip cream has a liquid blush to match. Pick a pair to see it.</p>
+    <div class="pairline" id="pairline"></div>
+    <div class="pairs" id="pairs"></div>
+  </div>
+  <div class="match-r"><img id="pairimg" alt=""></div>
+</div>
+</section>
+
+<section class="wrap" id="moments" style="padding-bottom:96px">
+<style>
+.mgrid{display:flex;flex-wrap:wrap;gap:24px}
+.mcard{flex:1 1 260px;min-width:0;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:10px;min-height:240px}
+.mk{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.mt{font-size:28px;font-weight:800;line-height:1.1}
+.mt.serif{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:400;font-size:34px}
+</style>
+<div class="eyebrow">Beyond the shelf</div>
+<h2 style="margin:8px 0 12px;font-size:clamp(34px,4.4vw,56px);line-height:1.05;font-weight:800">Pop-ups, matcha and masterclasses.</h2>
+<p style="margin:0 0 48px;max-width:560px;color:var(--body)">Fehe shows up in real life: coffee, beauty and good vibes, side by side.</p>
+<div class="mgrid" id="moment-grid"></div>
+</section>
+
+<section class="wrap" id="about" style="padding-bottom:96px">
+<style>
+.about{display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.big{font-size:clamp(80px,12vw,160px);font-weight:800;line-height:.95;letter-spacing:-.04em;color:#C9677D}
+</style>
+<div class="about">
+  <div style="flex:1 1 360px;min-width:0"><div class="big">112K</div><div style="font-size:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">and growing on Instagram</div></div>
+  <div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:20px">
+    <h2 style="font-size:clamp(30px,3.6vw,46px);line-height:1.08;font-weight:800">Beauty that feels good inside and out.</h2>
+    <p style="margin:0;color:var(--body);max-width:520px">Fehe is makeup you reach for without thinking: soft textures, shades that look like you, and a community that shows up with you.</p>
+    <a class="btn" style="align-self:flex-start" href="https://www.instagram.com/fehebeauty">Join us on Instagram</a>
+  </div>
+</div>
+</section>
+
+<div class="stripes thick" aria-hidden="true"></div>
+<footer style="background:var(--wine);color:var(--cream)">
+<div class="wrap" style="padding-top:56px;padding-bottom:56px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px">
+  <div><div style="font-size:48px;font-weight:600;font-style:italic;letter-spacing:-.03em;color:var(--blush)">/fehe/</div><div style="color:#F4E6E6">Beauty that feels good inside and out.</div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:28px;font-weight:600;font-size:14px"><a href="#products">Products</a><a href="#moments">Pop-ups and classes</a><a href="https://www.instagram.com/fehebeauty">Instagram</a><a href="https://www.fehebeauty.com">fehebeauty.com</a></div>
+</div>
+</footer>
+
+</main>
+
+<main id="edit" hidden>
+<style>
+.ed{max-width:900px;margin:0 auto;padding:16px 32px 0}
+.ed h2{font-size:28px;margin:40px 0 8px}
+.ed .hint{color:var(--muted);font-size:14px;margin:0 0 16px}
+.ed-card{background:#FBF8F3;border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px;display:flex;flex-direction:column;gap:14px}
+.ed-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.ed-actions{display:flex;flex-wrap:wrap;gap:8px}
+.sm{background:none;border:1.5px solid var(--berry);color:var(--berry);border-radius:999px;padding:6px 14px;min-height:36px;font-size:13px;font-weight:600}
+.sm.danger{border-color:#9B1C1C;color:#9B1C1C}
+.lab{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--wine);flex:1 1 200px;min-width:0}
+.in{font:inherit;font-size:15px;padding:10px 12px;border:1px solid #CDBFB0;border-radius:10px;background:#fff;color:var(--ink);width:100%;min-height:44px}
+input[type=color].in{padding:4px;width:64px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.sub{display:flex;gap:8px;align-items:center}
+.sub .in{flex:1 1 auto}
+.bar{position:sticky;bottom:0;background:var(--cream);border-top:1px solid var(--line);margin-top:32px;padding:14px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.bar .btn:disabled{opacity:.4;cursor:default}
+</style>
+<div class="ed" id="ed"></div>
+</main>
+
+<script type="module">
+const LIB = {
+  'lip.jpg':'Lip creams, group photo','p1_pair.jpg':'Barely There + Warmie','p2_pair.jpg':'Sun Down + Bestie','p3_pair.jpg':'Bean + Face Card','p4_pair.jpg':'Baby + Pick Me',
+  'p1_blush.jpg':'Warmie blush bottle','p2_blush.jpg':'Bestie blush bottle','p3_blush.jpg':'Face Card blush bottle','p4_blush.jpg':'Pick Me blush bottle',
+  'brow.jpg':'Brow Wow tubes','bronzer.jpg':'Liquid Bronzer bottles','swatch.jpg':'Bronzer swatches'
+};
+const THEMES = {
+  pink:{bg:'#F4CDD6',fg:'#3A0C16',kick:'#6E3B46',name:'Pink'},
+  olive:{bg:'#5E6A1F',fg:'#F6F1EA',kick:'#F4CDD6',name:'Olive green'},
+  sand:{bg:'#EDE5D8',fg:'#3A0C16',kick:'#6E3B46',name:'Sand'},
+  wine:{bg:'#7B1B30',fg:'#F6F1EA',kick:'#F4CDD6',name:'Burgundy'}
+};
+const PAIRS = [
+  {label:'Barely There + Warmie',line:'Match Barely There with your Warmie, in Liquid Blush.',img:'p1_pair.jpg'},
+  {label:'Sun Down + Bestie',line:'Match Sun Down with your Bestie, in Liquid Blush.',img:'p2_pair.jpg'},
+  {label:'Bean + Face Card',line:'Match Bean with your Face Card, in Liquid Blush.',img:'p3_pair.jpg'},
+  {label:'Baby + Pick Me',line:'Match Baby with your Pick Me, in Liquid Blush.',img:'p4_pair.jpg'}
+];
+const $ = s => document.querySelector(s);
+const okColor = c => /^#[0-9a-fA-F]{3,8}$/.test(c || '') ? c : '#CCCCCC';
+const hex6 = c => /^#[0-9a-fA-F]{6}$/.test(c || '') ? c : '#cccccc';
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (['value', 'checked', 'disabled', 'hidden', 'selected'].includes(k)) e[k] = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(Infinity)) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(String(c))); }
+  return e;
+}
+async function use(name) { try { return window.claude && window.claude.use ? await window.claude.use(name) : null; } catch (e) { return null; } }
+
+let seed = null, db = null, owner = false;
+const dbDocs = { products: new Map(), moments: new Map() };
+let dbSettings = null;
+
+function mergedList(kind) {
+  const m = new Map();
+  for (const s of seed[kind]) m.set(s.id, { ...s });
+  for (const [id, d] of dbDocs[kind]) m.set(id, { ...d, id });
+  return [...m.values()].filter(x => !x.deleted).sort((a, b) => (a.order || 0) - (b.order || 0));
+}
+const mergedSettings = () => ({ ...seed.settings, ...(dbSettings || {}) });
+
+/* ---------- public site ---------- */
+function productCard(p) {
+  const imgs = (p.images || []).filter(f => LIB[f]);
+  const multi = imgs.length > 1;
+  const shades = p.shades || [];
+  const media = multi
+    ? h('div', { class: 'media multi', style: 'background:' + okColor(p.bg) }, imgs.map((f, i) => h('figure', {}, h('img', { src: 'img/' + f, alt: LIB[f] }), h('figcaption', { text: (shades[i] && shades[i].name) || '' }))))
+    : h('div', { class: 'media', style: 'background:' + okColor(p.bg) }, imgs[0] ? h('img', { src: 'img/' + imgs[0], alt: p.name || '', style: 'object-fit:' + (p.fit === 'contain' ? 'contain' : 'cover') }) : null);
+  return h('div', { class: 'pcard' }, media, h('div', { class: 'pbody' },
+    h('div', { class: 'pname', text: p.name }),
+    h('div', { class: 'pdesc', text: p.desc }),
+    !multi && shades.length ? h('div', { class: 'chips' }, shades.map(s => h('span', { class: 'chip' }, h('i', { style: 'background:' + okColor(s.color) }), s.name))) : null,
+    p.link === '#match' ? h('a', { class: 'plink', href: '#match', text: 'See the pairs' }) : null));
+}
+function momentCard(m) {
+  const t = THEMES[m.theme] || THEMES.pink;
+  return h('div', { class: 'mcard', style: 'background:' + t.bg + ';color:' + t.fg },
+    h('div', { class: 'mk', style: 'color:' + t.kick, text: m.kicker }),
+    h('div', { class: 'mt' + (m.serif ? ' serif' : ''), text: m.title }),
+    h('div', { text: m.body }));
+}
+function renderSite() {
+  const s = mergedSettings();
+  $('#hero-h1').textContent = s.headline; $('#hero-sub').textContent = s.subline; $('#band').textContent = s.band;
+  $('#product-grid').replaceChildren(...mergedList('products').filter(p => p.visible !== false).map(productCard));
+  $('#moment-grid').replaceChildren(...mergedList('moments').filter(m => m.visible !== false).map(momentCard));
+}
+let pairSel = 1;
+function renderPairs() {
+  $('#pairline').textContent = PAIRS[pairSel].line;
+  const img = $('#pairimg'); img.src = 'img/' + PAIRS[pairSel].img; img.alt = PAIRS[pairSel].label;
+  $('#pairs').replaceChildren(...PAIRS.map((p, i) => h('button', { class: 'pair', 'aria-pressed': String(i === pairSel), text: p.label, onclick: () => { pairSel = i; renderPairs(); } })));
+}
+
+/* ---------- edit tab (owner only) ---------- */
+let draft = null; const dirty = new Set(); const removed = new Set();
+const mark = (kind, id) => { dirty.add(kind === 'settings' ? 'settings/site' : kind + '/' + id); sync(); };
+function sync() {
+  const n = dirty.size + removed.size;
+  const b = $('#save'); if (b) { b.disabled = n === 0; b.textContent = n ? 'Save changes (' + n + ')' : 'Save changes'; }
+  const s = $('#status'); if (s && n) s.textContent = 'You have unsaved changes.';
+}
+function lab(text, ctl) { return h('label', { class: 'lab' }, text, ctl); }
+function inp(obj, key, kind, id, area) {
+  return h(area ? 'textarea' : 'input', { class: 'in', type: area ? null : 'text', rows: area ? 3 : null, value: obj[key] || '', oninput: e => { obj[key] = e.target.value; mark(kind, id); } });
+}
+function colorIn(obj, key, kind, id) { return h('input', { class: 'in', type: 'color', value: hex6(obj[key]), oninput: e => { obj[key] = e.target.value; mark(kind, id); } }); }
+function sel(opts, cur, fn) { return h('select', { class: 'in', onchange: e => fn(e.target.value) }, opts.map(([v, l]) => h('option', { value: v, selected: v === cur, text: l }))); }
+const sm = (text, fn, danger) => h('button', { class: 'sm' + (danger ? ' danger' : ''), type: 'button', text, onclick: fn });
+
+function renumber(kind) { draft[kind].forEach((x, i) => { if (x.order !== i + 1) { x.order = i + 1; mark(kind, x.id); } }); }
+function move(kind, id, d) { const L = draft[kind], i = L.findIndex(x => x.id === id), j = i + d; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; renumber(kind); renderEdit(); }
+function removeItem(kind, id) {
+  const path = kind + '/' + id;
+  draft[kind] = draft[kind].filter(x => x.id !== id); dirty.delete(path);
+  if (seed[kind].some(x => x.id === id) || dbDocs[kind].has(id)) removed.add(path);
+  renumber(kind); renderEdit(); sync();
+}
+function addItem(kind) {
+  const id = (kind === 'products' ? 'p-' : 'm-') + Date.now().toString(36);
+  const it = kind === 'products'
+    ? { id, order: draft.products.length + 1, visible: true, name: 'New product', desc: 'Describe the product here.', images: ['lip.jpg'], fit: 'cover', bg: '#F0EEEA', shades: [] }
+    : { id, order: draft.moments.length + 1, visible: true, theme: 'pink', serif: false, kicker: 'Event', title: 'New event', body: 'Date and place.' };
+  draft[kind].push(it); mark(kind, id); renderEdit();
+}
+function productEditor(p) {
+  const card = h('section', { class: 'ed-card' });
+  const t = () => mark('products', p.id);
+  const redraw = () => card.replaceChildren(...body());
+  function body() {
+    return [
+      h('div', { class: 'ed-head' }, h('strong', { text: p.name || 'Untitled product' }), h('div', { class: 'ed-actions' },
+        sm('Move up', () => move('products', p.id, -1)), sm('Move down', () => move('products', p.id, 1)),
+        sm(p.visible === false ? 'Show on site' : 'Hide from site', () => { p.visible = p.visible === false; t(); redraw(); }),
+        sm('Delete', () => removeItem('products', p.id), true))),
+      p.visible === false ? h('div', { class: 'hint', text: 'Hidden: visitors do not see this product.' }) : null,
+      h('div', { class: 'row' }, lab('Name', inp(p, 'name', 'products', p.id))),
+      lab('Description', inp(p, 'desc', 'products', p.id, true)),
+      h('div', {}, h('div', { class: 'lab', style: 'margin-bottom:8px', text: 'Photos' }),
+        (p.images || []).map((f, i) => h('div', { class: 'sub', style: 'margin-bottom:8px' },
+          sel(Object.entries(LIB), f, v => { p.images[i] = v; t(); }), sm('Remove', () => { p.images.splice(i, 1); t(); redraw(); }))),
+        sm('Add photo', () => { (p.images = p.images || []).push('lip.jpg'); t(); redraw(); }),
+        h('div', { class: 'hint', style: 'margin-top:8px', text: 'One photo shows large. Several photos show in a row, captioned with the shade names in order.' })),
+      h('div', { class: 'row' },
+        lab('Photo framing', sel([['cover', 'Fill the frame'], ['contain', 'Show the whole photo']], p.fit === 'contain' ? 'contain' : 'cover', v => { p.fit = v; t(); })),
+        lab('Photo background', colorIn(p, 'bg', 'products', p.id))),
+      h('div', {}, h('div', { class: 'lab', style: 'margin-bottom:8px', text: 'Shades' }),
+        (p.shades || []).map((s, i) => h('div', { class: 'sub', style: 'margin-bottom:8px' },
+          h('input', { class: 'in', type: 'text', value: s.name || '', oninput: e => { s.name = e.target.value; t(); } }),
+          h('input', { class: 'in', type: 'color', value: hex6(s.color), oninput: e => { s.color = e.target.value; t(); } }),
+          sm('Remove', () => { p.shades.splice(i, 1); t(); redraw(); }))),
+        sm('Add shade', () => { (p.shades = p.shades || []).push({ name: 'New shade', color: '#C9677D' }); t(); redraw(); }))
+    ];
+  }
+  redraw(); return card;
+}
+function momentEditor(m) {
+  const t = () => mark('moments', m.id);
+  const card = h('section', { class: 'ed-card' });
+  card.append(
+    h('div', { class: 'ed-head' }, h('strong', { text: m.title || 'Untitled event' }), h('div', { class: 'ed-actions' },
+      sm('Move up', () => move('moments', m.id, -1)), sm('Move down', () => move('moments', m.id, 1)),
+      sm(m.visible === false ? 'Show on site' : 'Hide from site', () => { m.visible = m.visible === false; t(); renderEdit(); }),
+      sm('Delete', () => removeItem('moments', m.id), true))),
+    m.visible === false ? h('div', { class: 'hint', text: 'Hidden: visitors do not see this event.' }) : null,
+    h('div', { class: 'row' }, lab('Small label', inp(m, 'kicker', 'moments', m.id)), lab('Title', inp(m, 'title', 'moments', m.id))),
+    lab('Details', inp(m, 'body', 'moments', m.id, true)),
+    h('div', { class: 'row' },
+      lab('Card color', sel(Object.entries(THEMES).map(([k, v]) => [k, v.name]), m.theme, v => { m.theme = v; t(); })),
+      h('label', { class: 'lab', style: 'flex-direction:row;align-items:center;gap:8px' }, h('input', { type: 'checkbox', checked: !!m.serif, onchange: e => { m.serif = e.target.checked; t(); } }), 'Title in script style')));
+  return card;
+}
+function renderEdit() {
+  const s = draft.settings;
+  $('#ed').replaceChildren(
+    h('h2', { text: 'Headline' }), h('p', { class: 'hint', text: 'The words at the top of the page.' }),
+    h('section', { class: 'ed-card' },
+      lab('Headline', inp(s, 'headline', 'settings')), lab('Sub-headline', inp(s, 'subline', 'settings', null, true)), lab('Banner line', inp(s, 'band', 'settings'))),
+    h('h2', { text: 'Products' }), h('p', { class: 'hint', text: 'Change, reorder, hide or add products.' }),
+    ...draft.products.map(productEditor), sm('Add product', () => addItem('products')),
+    h('h2', { text: 'Events' }), h('p', { class: 'hint', text: 'Pop-ups, matcha bars and classes.' }),
+    ...draft.moments.map(momentEditor), sm('Add event', () => addItem('moments')),
+    h('div', { class: 'bar' }, h('span', { id: 'status', class: 'hint', style: 'margin:0', text: '' }),
+      h('div', { class: 'ed-actions' }, sm('Discard changes', () => openEdit()), h('button', { class: 'btn', id: 'save', type: 'button', text: 'Save changes', disabled: true, onclick: saveAll }))));
+  sync();
+}
+function openEdit() {
+  draft = { settings: structuredClone(mergedSettings()), products: mergedList('products').map(x => structuredClone(x)), moments: mergedList('moments').map(x => structuredClone(x)) };
+  dirty.clear(); removed.clear(); renderEdit();
+}
+async function saveAll() {
+  const st = $('#status'); $('#save').disabled = true; st.textContent = 'Saving...';
+  const jobs = [];
+  for (const path of dirty) {
+    if (path === 'settings/site') { jobs.push([path, { ...draft.settings }]); continue; }
+    const [kind, id] = path.split('/'); const it = draft[kind].find(x => x.id === id);
+    if (it) { const { id: _i, ...rest } = it; jobs.push([path, JSON.parse(JSON.stringify(rest))]); }
+  }
+  for (const path of removed) jobs.push([path, { deleted: true }]);
+  try {
+    for (const [path, obj] of jobs) await db.doc(path).set(obj);
+    dirty.clear(); removed.clear(); sync(); st.textContent = 'Saved. The site is updated.';
+  } catch (e) {
+    $('#save').disabled = false; st.textContent = 'Could not save' + (e && e.code ? ' (' + e.code + ')' : '') + '. Try again.';
+  }
+}
+let entered = false;
+function route() {
+  const editing = location.hash === '#edit' && owner && db;
+  if (location.hash && location.hash !== '#top') entered = true;
+  $('#landing').hidden = entered; $('#topbar').hidden = !entered; $('#top').hidden = !entered;
+  $('#site').hidden = !entered || !!editing; $('#edit').hidden = !editing;
+  $('#tab-edit').classList.toggle('on', !!editing); $('#tab-site').classList.toggle('on', !editing);
+  if (editing && !draft) openEdit();
+  if (editing) window.scrollTo(0, 0);
+}
+$('#tab-edit').addEventListener('click', () => { location.hash = '#edit'; });
+$('#tab-site').addEventListener('click', () => { location.hash = '#top'; });
+addEventListener('hashchange', route);
+$('#enter').addEventListener('click', () => { entered = true; location.hash = '#top'; route(); setTimeout(() => window.scrollTo(0, 0), 50); });
+route();
+
+/* ---------- start ---------- */
+renderPairs();
+seed = await (await fetch('seed.json')).json();
+renderSite();
+/* public copy: no database, no edit tab */
+</script>
+</body>
+</html>

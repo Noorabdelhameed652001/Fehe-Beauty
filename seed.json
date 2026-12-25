@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "headline": "Beauty that feels good inside and out.",
+    "subline": "Lip cream, liquid blush, brow gel and liquid bronzer. Easy, wearable color for every day.",
+    "band": "Lip cream · Liquid blush · Brow gel · Liquid bronzer · Pop-ups · Makeup classes"
+  },
+  "products": [
+    {
+      "id": "lip-cream", "order": 1, "visible": true,
+      "name": "Lip Cream",
+      "desc": "A creamy swipe that glides on, leaving your lips buttery-soft with a pop of color.",
+      "images": ["lip.jpg"], "fit": "cover", "bg": "#F0EEEA",
+      "shades": [
+        {"name": "Barely There", "color": "#D2A692"},
+        {"name": "Baby", "color": "#F0B7C8"},
+        {"name": "Sun Down", "color": "#BD5A68"},
+        {"name": "That's Her", "color": "#8A2A6E"},
+        {"name": "Bean", "color": "#5A1A1E"}
+      ]
+    },
+    {
+      "id": "liquid-blush", "order": 2, "visible": true,
+      "name": "Liquid Blush",
+      "desc": "A bold, pigmented swipe for your cheeks that lasts the whole day. Each shade pairs with a lip cream.",
+      "images": ["p1_blush.jpg", "p2_blush.jpg", "p3_blush.jpg", "p4_blush.jpg"], "fit": "contain", "bg": "#F0EEEA",
+      "link": "#match",
+      "shades": [
+        {"name": "Warmie", "color": "#A9604C"},
+        {"name": "Bestie", "color": "#B0586A"},
+        {"name": "Face Card", "color": "#7A4A3E"},
+        {"name": "Pick Me", "color": "#CDB3D6"}
+      ]
+    },
+    {
+      "id": "brow-wow", "order": 3, "visible": true,
+      "name": "Brow Wow",
+      "desc": "Your brows, but better. A clear, flexible gel that lifts, shapes and softly sets, with hold that feels as natural as it looks.",
+      "images": ["brow.jpg"], "fit": "cover", "bg": "#F0EEEA",
+      "shades": []
+    },
+    {
+      "id": "liquid-bronzer", "order": 4, "visible": true,
+      "name": "Liquid Bronzer",
+      "desc": "Meet your new bronzing obsession.",
+      "images": ["bronzer.jpg"], "fit": "contain", "bg": "#E6E6E6",
+      "shades": [
+        {"name": "Biscuit", "color": "#CE8A68"},
+        {"name": "Spiced", "color": "#BD6F4A"},
+        {"name": "Toasted", "color": "#A65B38"}
+      ]
+    }
+  ],
+  "moments": [
+    {"id": "popup", "order": 1, "visible": true, "theme": "pink", "serif": false,
+     "kicker": "Pop-up", "title": "We're popping up again!", "body": "Your Fehe favorites at Arkan Plaza, Sheikh Zayed."},
+    {"id": "matcha", "order": 2, "visible": true, "theme": "olive", "serif": false,
+     "kicker": "Riyadh Park", "title": "Fehe Matcha Bar", "body": "7 to 10 May."},
+    {"id": "sip-swipe", "order": 3, "visible": true, "theme": "sand", "serif": true,
+     "kicker": "Arkan Plaza, Sheikh Zayed", "title": "Sip, Swipe, Stay Awhile", "body": "Coffee, beauty and good vibes. 11 to 14 June, 3 PM to 11 PM."},
+    {"id": "masterclass", "order": 4, "visible": true, "theme": "wine", "serif": false,
+     "kicker": "Makeup masterclass", "title": "Hey, Fehe girls!", "body": "Our first makeup class at the Fehe Beauty Café. Two sessions, 1 PM and 7 PM, limited spots."}
+  ]
+}
